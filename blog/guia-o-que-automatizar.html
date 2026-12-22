@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUTOMATIZA: o guia rápido pra parar de deixar dinheiro na mesa | Talita Bispo</title>
+<meta name="description" content="O que dá (e o que não dá) pra automatizar na sua empresa, e como saber se realmente compensa.">
+
+<link rel="canonical" href="https://altumdigital.com.br/blog/guia-o-que-automatizar">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f8fafb;color:#0f172a;font:16px/1.7 'DM Sans',sans-serif}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.2}
+nav{background:#0f172a;padding:16px 20px}
+nav b{font:800 18px Manrope,sans-serif;color:#e8eaf0}
+nav b span{color:#00e5c3}
+main{max-width:760px;margin:auto;padding:44px 20px 64px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin-bottom:16px}
+.lead{font-size:18px;color:#334155}
+h2{font-size:23px;font-weight:800;margin:38px 0 12px}
+h3{font-size:18px;font-weight:800;margin:26px 0 6px}
+ol.steps,ul.lst{padding-left:22px}
+ol.steps li,ul.lst li{margin:6px 0}
+.box{background:#0f172a;border-radius:16px;overflow:hidden;margin-top:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#cbd5e1;font-size:14px}
+button{font:700 15px Manrope,sans-serif;border:0;border-radius:8px;cursor:pointer;padding:12px 20px;min-height:44px}
+.copy{background:#00e5c3;color:#06201c}
+pre{white-space:pre-wrap;word-break:break-word;color:#e2e8f0;font:14px/1.65 'DM Sans',sans-serif;padding:4px 18px 20px;max-height:420px;overflow:auto;cursor:pointer}
+.note{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-top:14px;font-size:15px}
+.flow{display:grid;gap:10px;margin-top:12px;counter-reset:f}
+.flow div{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #00e5c3;border-radius:10px;padding:12px 16px;font-size:15px}
+.flow div b{font-family:Manrope,sans-serif}
+.cena{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;margin:14px auto 0;background:#05040c}
+.cta{background:#0f172a;color:#fff;border-radius:16px;padding:32px;margin-top:48px;text-align:center}
+.cta h2{margin:0 0 10px;color:#fff}
+.cta p{color:#cbd5e1;font-size:15px;margin-bottom:20px}
+.btn{display:inline-block;background:#00e5c3;color:#06201c;font:800 16px Manrope,sans-serif;text-decoration:none;padding:14px 26px;border-radius:8px}
+.btn2{display:inline-block;margin-top:10px;color:#06201c;background:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;padding:12px 22px;border-radius:8px}
+.author{font-size:14px;color:#64748b;margin-top:30px}
+
+.regras{display:grid;gap:12px;margin-top:12px}
+.regra{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #00e5c3;border-radius:10px;padding:14px 18px}
+.regra b{font-family:Manrope,sans-serif;display:block;margin-bottom:2px}
+.n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:#0f172a;color:#00e5c3;font:800 14px/26px Manrope,sans-serif;text-align:center;margin-right:8px}
+.tese{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:20px 22px;margin-top:16px;font-size:17px}
+.tese b{color:#00e5c3;font-family:Manrope,sans-serif;display:block;font-size:13px;letter-spacing:.08em;margin-bottom:4px}
+.nivel{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-top:12px}
+.nivel h3{margin:0 0 6px}
+.nivel p{font-size:15px;margin-top:4px}
+.nivel .tag{display:inline-block;background:#e6fbf7;color:#065f52;font:700 12px Manrope,sans-serif;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+.tbl th{background:#0f172a;color:#e2e8f0;font:700 14px Manrope,sans-serif;text-align:left;padding:10px 12px}
+.tbl td{border-top:1px solid #e5e7eb;padding:10px 12px;vertical-align:middle}
+.tbl select{font:15px 'DM Sans',sans-serif;padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;min-height:40px;background:#fff}
+.res{margin-top:14px;border-radius:12px;padding:16px 18px;font-size:16px;background:#fff;border:1px solid #e5e7eb}
+.res.alerta{background:#fff7ed;border-color:#fdba74}
+.res.ok{background:#ecfdf5;border-color:#6ee7b7}
+.check{list-style:none;padding:0}
+.check li{padding-left:28px;position:relative;margin:8px 0}
+.check li:before{content:'✓';position:absolute;left:4px;color:#00b89c;font-weight:800}
+.caso{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-top:12px;font-size:15px}
+.caso p{margin-top:6px}
+.small{font-size:14px;color:#64748b;margin-top:10px}
+@media(max-width:560px){.tbl th,.tbl td{padding:8px 6px;font-size:14px}}
+.byline{font-size:14px;color:#64748b;margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<nav><b>Altum<span>Digital</span></b></nav>
+<main>
+<h1>AUTOMATIZA: O Guia Rápido pra Parar de Deixar Dinheiro na Mesa</h1>
+<p class="lead">O que dá (e o que não dá) pra automatizar na sua empresa, e como saber se realmente compensa.</p>
+<p class="byline">Por Talita Bispo · Consultora WhatsApp API Oficial + IA + Automação B2B<br>11 anos Accenture · +30 projetos entregues · +200 mil mensagens via WhatsApp API Oficial</p>
+<h2>1. Por que esse documento existe</h2><p>Você comentou AUTOMATIZA então aqui está o que eu prometi: não um PDF genérico, mas um mapa prático que você usa hoje pra enxergar onde a sua operação perde dinheiro no manual.</p><p style="margin-top:10px">Um aviso de honestidade: eu não vendo pacote pronto. Construo solução sob medida, com rigor de processo e conformidade total com as políticas da Meta, pra você escalar sem tomar ban e sem inflar equipe. Esse guia te dá o mapa; a solução a gente desenha junto.</p><h2>2. O filtro de 10 segundos</h2><div class="tese"><b>A REGRA</b>Todo processo que é, ao mesmo tempo, MANUAL, REPETITIVO e PADRONIZADO pode ser automatizado.</div><p style="margin-top:14px">Anota agora os três processos mais chatos e repetitivos do seu dia. Provavelmente os três já passam nesse filtro. E uma dica: o processo que mais te irrita costuma ser o de maior retorno quando automatizado.</p><h2>3. Os 7 vazamentos de dinheiro mais comuns</h2><div class="regras"><div class="regra"><b><span class="n">1</span>Cobrança e inadimplência.</b>Boleto que vence e ninguém lembra o cliente. Um lembrete automático no WhatsApp recupera receita que já era sua.</div><div class="regra"><b><span class="n">2</span>Carrinho e orçamento parado.</b>Lead pediu orçamento e sumiu. Cadência automática reativa quem já demonstrou interesse.</div><div class="regra"><b><span class="n">3</span>Atendimento repetitivo.</b>A equipe responde a mesma pergunta dezenas de vezes por dia. Um agente de IA resolve o repetitivo e libera o humano pro que importa.</div><div class="regra"><b><span class="n">4</span>Follow-up de leads.</b>Lead novo que esfria porque ninguém respondeu a tempo. Qualificação e resposta automática 24/7.</div><div class="regra"><b><span class="n">5</span>Logística e rastreio.</b>Gerar etiqueta, postar e mandar código de rastreio na mão. Tudo isso vira fluxo automático.</div><div class="regra"><b><span class="n">6</span>Agendamentos e lembretes.</b>Remarcação, no-show e confirmação manual. Lembrete automático derruba a taxa de falta.</div><div class="regra"><b><span class="n">7</span>Relatórios manuais.</b>Alguém montando planilha toda semana. Extração e consolidação podem rodar sozinhas.</div></div><h2>4. “Tá caro?” Pra quem?</h2><p>Preço sem contexto é só número. A pergunta certa não é “quanto custa”, é “quanto isso me devolve”.</p><p class="note">Exemplo ilustrativo: uma solução de cobrança automática custa, digamos, R$ 10 mil. Se ela recupera R$ 30 mil por mês em inadimplência que antes se perdia, ela se paga em menos de um mês, e depois é só margem.</p><p style="margin-top:14px">Caro pra quem fatura pouco e cobra dez clientes? Pode ser. Barato pra quem cobra duzentos clientes na unha todo mês? Com certeza. Depende de quanto dói a dor de quem sente a dor.</p><h2>5. Como funciona uma implementação séria</h2><p>Cinco fases. Sem detalhe técnico, só o que você enxerga de fora.</p><div class="flow"><div><b>Fase 1, Levantamento.</b><br>Mapeio seus processos e onde está o gargalo real.</div><div><b>Fase 2, Escopo técnico.</b><br>Documento formal do que será feito, sem surpresa depois.</div><div><b>Fase 3, Desenvolvimento.</b><br>Construção sob medida, com testes ponta a ponta.</div><div><b>Fase 4, Homologação.</b><br>Você valida tudo funcionando antes de subir.</div><div><b>Fase 5, Go-live + suporte.</b><br>Entra no ar com acompanhamento dedicado nos primeiros dias.</div></div><h2>6. O que fazer agora</h2><p>Se a sua operação já tem volume e o manual começou a travar o crescimento, a pergunta honesta não é “será que automação funciona”. É “qual processo eu automatizo primeiro”. E essa a gente responde junto, olhando a SUA operação.</p>
+<section class="cta">
+<h2>Qual processo você automatiza primeiro?</h2>
+<p>Responda a algumas perguntas e receba um diagnóstico gratuito, ou converse comigo agora no WhatsApp.</p>
+<a class="btn" href="/diagnostico" data-origem="blog_reels_automatiza">Quero meu diagnóstico gratuito</a><br>
+<a class="btn2" href="https://wa.me/5511954715571?text=Oi%20Talita%2C%20vim%20do%20guia%20AUTOMATIZA%20e%20quero%20saber%20qual%20processo%20automatizar%20primeiro." target="_blank" rel="noopener">Falar com a Talita no WhatsApp</a>
+</section>
+<p class="author">Talita Bispo · Automação de verdade.<br>+55 11 95471-5571 · talitabispo@altumdigital.com.br</p>
+</main>
+<script>
+document.querySelectorAll('.box').forEach(bx=>{
+  const b=bx.querySelector('.copy'),t=bx.querySelector('pre');
+  async function c(){
+    try{await navigator.clipboard.writeText(t.textContent)}
+    catch(e){const a=document.createElement('textarea');a.value=t.textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+    const o=b.textContent;b.textContent='Copiado!';setTimeout(()=>b.textContent=o,2000)
+  }
+  b.onclick=c;t.onclick=c;
+});
+// Leva ao formulário a origem resumida e a URL completa desta página
+document.querySelectorAll('a[data-origem]').forEach(a=>{
+  const u=new URL(a.getAttribute('href'),location.href);
+  u.searchParams.set('origem',a.dataset.origem);
+  u.searchParams.set('url_origem',location.href);
+  a.href=u.href;
+});
+
+</script>
+</body>
+</html>
