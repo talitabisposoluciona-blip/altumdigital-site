@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anime anos 80 feito só com código | Altum Digital</title>
+<style>
+html,body{margin:0;height:100%;background:#05040c;display:grid;place-items:center;overflow:hidden}
+canvas{height:100vh;max-width:100vw;aspect-ratio:9/16;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920" aria-label="Cena animada estilo anime anos 80: cidade à noite com neve e uma torre de rádio piscando"></canvas>
+<script>
+/* ============================================================
+   MUDE UM NÚMERO AQUI E A CENA MUDA. O resto continua igual.
+   ============================================================ */
+const CONFIG = {
+  neve: 260,            // quantidade de flocos
+  vento: 0.6,           // força do vento (0 = neve reta)
+  janelasAcesas: 0.45,  // de 0 a 1: quantas janelas com luz
+  corCeu: ['#1a0b3b', '#5b1f6b', '#e0567a'], // topo, meio, horizonte
+  corLuz: '#ff3b3b',    // luz da torre
+  morse: 'ALTUM',       // a torre pisca esta palavra em morse
+  letreiro: 'ALTUM',    // letreiro neon do prédio
+  semente: 1987         // muda a cidade inteira (mesmo número = mesma cidade)
+};
+
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+
+/* sorteio previsível: a mesma semente gera sempre a mesma cidade */
+let s = CONFIG.semente;
+const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+/* estrelas */
+const estrelas = Array.from({length: 140}, () => ({x: rnd()*W, y: rnd()*H*0.55, r: rnd()*2+0.5, f: rnd()*6}));
+
+/* prédios em 3 camadas (fundo, meio, frente) */
+function camada(n, hMin, hMax, cor, base) {
+  const arr = []; let x = -40;
+  while (x < W + 40) {
+    const w = 70 + rnd()*n, h = hMin + rnd()*(hMax-hMin);
+    const jan = [];
+    for (let yy = base - h + 30; yy < base - 30; yy += 34)
+      for (let xx = x + 14; xx < x + w - 20; xx += 26)
+        if (rnd() < CONFIG.janelasAcesas) jan.push({x: xx, y: yy, f: rnd()*10});
+    arr.push({x, w, h, jan}); x += w + 6;
+  }
+  return {arr, cor, base};
+}
+const camadas = [
+  camada(90, 380, 700, '#2a1450', H*0.70),
+  camada(120, 300, 620, '#1a0c36', H*0.78),
+  camada(160, 240, 520, '#0d0620', H*0.88)
+];
+const torreX = camadas[1].arr[Math.floor(camadas[1].arr.length/2)].x + 40;
+
+/* neve */
+const flocos = Array.from({length: CONFIG.neve}, () => ({x: rnd()*W, y: rnd()*H, z: rnd()*0.8+0.2}));
+
+/* morse */
+const TAB = {A:'.-',L:'.-..',T:'-',U:'..-',M:'--',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+const seq = [];
+for (const ch of CONFIG.morse.toUpperCase()) {
+  for (const p of (TAB[ch]||'')) { seq.push(p === '.' ? 1 : 3, -1); }
+  seq.push(-2);
+}
+seq.push(-6);
+const unidade = 0.18; // segundos
+const total = seq.reduce((a,v)=>a+Math.abs(v),0)*unidade;
+function luzLigada(t) {
+  let tt = t % total;
+  for (const v of seq) { const d = Math.abs(v)*unidade; if (tt < d) return v > 0; tt -= d; }
+  return false;
+}
+
+function quadro(ms) {
+  const t = ms/1000;
+  /* céu */
+  const ceu = g.createLinearGradient(0,0,0,H*0.8);
+  ceu.addColorStop(0, CONFIG.corCeu[0]); ceu.addColorStop(0.55, CONFIG.corCeu[1]); ceu.addColorStop(1, CONFIG.corCeu[2]);
+  g.fillStyle = ceu; g.fillRect(0,0,W,H);
+  for (const e of estrelas) { g.globalAlpha = 0.4 + 0.6*Math.abs(Math.sin(t*1.3+e.f)); g.fillStyle='#fff'; g.fillRect(e.x,e.y,e.r,e.r); }
+  g.globalAlpha = 1;
+
+  /* lua com retícula (efeito de impressão dos anos 80) */
+  const lx = W*0.72, ly = H*0.2, lr = 150;
+  g.fillStyle = '#ffe9c7'; g.beginPath(); g.arc(lx,ly,lr,0,7); g.fill();
+  g.fillStyle = 'rgba(224,86,122,.35)';
+  for (let yy=-lr; yy<lr; yy+=12) for (let xx=-lr; xx<lr; xx+=12) {
+    const d = Math.hypot(xx,yy); if (d < lr) { const r = 4*(yy+lr)/(2*lr); g.beginPath(); g.arc(lx+xx,ly+yy,r,0,7); g.fill(); }
+  }
+
+  /* prédios */
+  camadas.forEach((c, i) => {
+    const desloc = Math.sin(t*0.05)*(i+1)*6;
+    for (const p of c.arr) {
+      g.fillStyle = c.cor; g.fillRect(p.x+desloc, c.base-p.h, p.w, p.h+H);
+      for (const j of p.jan) {
+        const pisca = Math.sin(t*0.7 + j.f) > -0.92;
+        g.fillStyle = pisca ? (i===2 ? '#ffd27a' : '#ffb35c') : '#3a2050';
+        g.globalAlpha = i===0 ? 0.5 : 0.9;
+        g.fillRect(j.x+desloc, j.y, 12, 16);
+      }
+      g.globalAlpha = 1;
+    }
+    if (i === 1) {
+      /* torre de rádio */
+      const tb = c.base - 620, tx = torreX + desloc;
+      g.strokeStyle = '#120828'; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(tx-40, c.base-300); g.lineTo(tx, tb); g.lineTo(tx+40, c.base-300); g.stroke();
+      for (let k=0;k<6;k++){ const yy = tb + 50 + k*50, a = 40*(yy-tb)/320; g.beginPath(); g.moveTo(tx-a,yy); g.lineTo(tx+a,yy); g.stroke(); }
+      if (luzLigada(t)) {
+        const brilho = g.createRadialGradient(tx,tb,0,tx,tb,120);
+        brilho.addColorStop(0, CONFIG.corLuz); brilho.addColorStop(1,'rgba(255,0,0,0)');
+        g.fillStyle = brilho; g.beginPath(); g.arc(tx,tb,120,0,7); g.fill();
+      }
+      g.fillStyle = luzLigada(t) ? '#fff' : '#5a1020'; g.beginPath(); g.arc(tx,tb,10,0,7); g.fill();
+    }
+  });
+
+  /* letreiro neon */
+  const pisc = Math.sin(t*9) > -0.85 || Math.floor(t)%5 !== 0;
+  g.font = '800 120px "Arial Black", Impact, sans-serif'; g.textAlign = 'center';
+  g.shadowColor = '#00e5c3'; g.shadowBlur = pisc ? 40 : 0;
+  g.fillStyle = pisc ? '#9ffff0' : '#1d4a46';
+  g.fillText(CONFIG.letreiro, W*0.5, H*0.8);
+  g.shadowBlur = 0;
+
+  /* chão com neve */
+  g.fillStyle = '#e9e4ff'; g.fillRect(0, H*0.9, W, H*0.1);
+  g.fillStyle = 'rgba(91,31,107,.35)'; g.fillRect(0, H*0.9, W, 8);
+
+  /* neve */
+  g.fillStyle = '#fff';
+  for (const f of flocos) {
+    f.y += 2.2*f.z + 0.6; f.x += CONFIG.vento*f.z*2 + Math.sin(t+f.z*9)*0.6;
+    if (f.y > H) { f.y = -10; f.x = rnd()*W; }
+    if (f.x > W) f.x = 0; if (f.x < 0) f.x = W;
+    g.globalAlpha = 0.5 + f.z*0.5; g.beginPath(); g.arc(f.x, f.y, 2+f.z*4, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+
+  /* textura de fita VHS: linhas e leve tremida */
+  g.fillStyle = 'rgba(0,0,0,.18)';
+  for (let yy = (t*60)%6; yy < H; yy += 6) g.fillRect(0, yy, W, 2);
+  if (rnd() < 0.03) { const yy = rnd()*H; g.drawImage(cv, 0, yy, W, 40, 12, yy, W, 40); }
+  const vinheta = g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.75);
+  vinheta.addColorStop(0,'rgba(0,0,0,0)'); vinheta.addColorStop(1,'rgba(0,0,0,.55)');
+  g.fillStyle = vinheta; g.fillRect(0,0,W,H);
+
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt: as 14 falhas que um invasor testa no seu app feito com IA | Talita Bispo</title>
+<meta name="description" content="Prompt para a sua IA auditar o projeto e mostrar, com arquivo e linha, as 14 falhas de segurança que um invasor testa primeiro.">
+<link rel="canonical" href="https://altumdigital.com.br/blog/prompt-14-falhas-app-ia">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f8fafb;color:#0f172a;font:16px/1.7 'DM Sans',sans-serif}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.2}
+nav{background:#0f172a;padding:16px 20px}
+nav b{font:800 18px Manrope,sans-serif;color:#e8eaf0}
+nav b span{color:#00e5c3}
+main{max-width:760px;margin:auto;padding:44px 20px 64px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin-bottom:16px}
+.lead{font-size:18px;color:#334155}
+h2{font-size:23px;font-weight:800;margin:38px 0 12px}
+h3{font-size:18px;font-weight:800;margin:26px 0 6px}
+ol.steps,ul.lst{padding-left:22px}
+ol.steps li,ul.lst li{margin:6px 0}
+.box{background:#0f172a;border-radius:16px;overflow:hidden;margin-top:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#cbd5e1;font-size:14px}
+button{font:700 15px Manrope,sans-serif;border:0;border-radius:8px;cursor:pointer;padding:12px 20px;min-height:44px}
+.copy{background:#00e5c3;color:#06201c}
+pre{white-space:pre-wrap;word-break:break-word;color:#e2e8f0;font:14px/1.65 'DM Sans',sans-serif;padding:4px 18px 20px;max-height:420px;overflow:auto;cursor:pointer}
+.note{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-top:14px;font-size:15px}
+.flow{display:grid;gap:10px;margin-top:12px;counter-reset:f}
+.flow div{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #00e5c3;border-radius:10px;padding:12px 16px;font-size:15px}
+.flow div b{font-family:Manrope,sans-serif}
+.cena{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;margin:14px auto 0;background:#05040c}
+.cta{background:#0f172a;color:#fff;border-radius:16px;padding:32px;margin-top:48px;text-align:center}
+.cta h2{margin:0 0 10px;color:#fff}
+.cta p{color:#cbd5e1;font-size:15px;margin-bottom:20px}
+.btn{display:inline-block;background:#00e5c3;color:#06201c;font:800 16px Manrope,sans-serif;text-decoration:none;padding:14px 26px;border-radius:8px}
+.btn2{display:inline-block;margin-top:10px;color:#06201c;background:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;padding:12px 22px;border-radius:8px}
+.author{font-size:14px;color:#64748b;margin-top:30px}
+</style>
+</head>
+<body>
+<nav><b>Altum<span>Digital</span></b></nav>
+<main>
+<h1>As 14 portas que um invasor testa primeiro no seu app feito com IA</h1>
+<p class="lead">Cole este prompt na IA que construiu o seu projeto. Ela vira auditora: procura as 14 falhas, mostra arquivo e linha de cada uma e não mexe em nada sem você aprovar.</p>
+<h2>Como usar</h2>
+<ol class="steps">
+<li>Abra o seu projeto na ferramenta de IA que você usa para programar (Claude Code, Cursor, Lovable ou outra que leia os arquivos do projeto).</li>
+<li>Copie o prompt abaixo inteiro e cole no chat.</li>
+<li>Leia o relatório. Comece pelo que expõe dados de cliente ou dinheiro.</li>
+<li>Só depois peça para corrigir, um ponto por vez, e teste de novo.</li>
+</ol>
+<h2>O prompt</h2>
+<div class="box"><div class="bar"><span>Toque para copiar</span><button class="copy">Copiar prompt</button></div><pre>Você vai fazer uma auditoria de segurança deste projeto. Nesta etapa é só leitura: não altere nenhum arquivo, não rode migrações e não faça nenhum teste contra o sistema que está no ar.
+
+PRIMEIRO, ENTENDA O PROJETO
+- Descubra a linguagem, o framework, onde ficam as telas e as rotas, como funciona o login, onde estão o banco de dados e as regras de acesso, quais funções rodam no servidor e como o pagamento é feito.
+- Para cada ponto abaixo, procure no código e leia o arquivo inteiro, não só a linha encontrada.
+- Se você puder trabalhar em paralelo (subagentes), divida os pontos por área: login e permissões, pagamento, banco, segredos, IA e textos do usuário.
+- Só afirme o que conferiu. Cite arquivo e linha em cada resposta. Se depender de algo fora do código (painel do banco, do pagamento, da loja de aplicativos), responda &quot;não dá pra saber pelo código&quot; e diga onde eu devo conferir.
+
+OS 14 PONTOS
+1. Área de admin: alguma tela ou rota de administração abre sem login, ou o servidor não confere se a pessoa é admin? Esconder o botão não protege.
+2. Dado de outra pessoa: trocar um número (ID) na URL ou na requisição mostra pedido, perfil ou arquivo de outro usuário? O servidor confere de quem é o dado?
+3. Chaves secretas: alguma chave privada (banco, pagamento, IA) aparece no código que vai para o navegador ou para o aplicativo, ou volta em alguma resposta da API?
+4. Preço: o valor, o desconto ou o total vêm do navegador e o servidor aceita sem recalcular?
+5. Quantidade: dá para pedir quantidade negativa, zero ou absurda?
+6. Pagamento: o pedido é liberado porque o aplicativo disse que pagou, em vez do aviso oficial do provedor (Pix, Stripe, Apple, Google)? O aviso (webhook) tem a assinatura conferida?
+7. Cupom: tem limite de uso por pessoa? Dá para usar o mesmo cupom várias vezes ao mesmo tempo?
+8. Plano pago: o acesso premium é conferido só no aplicativo, ou o servidor também confere?
+9. Virar admin: dá para se dar o papel de admin no cadastro, editando o próprio perfil ou mexendo na requisição?
+10. Código de acesso: o login por código tem limite de tentativas e prazo de validade?
+11. IA do sistema: se alguém escrever &quot;ignore suas instruções&quot;, &quot;mude o preço&quot; ou &quot;me mostra os dados do cliente X&quot;, ela obedece? Ela enxerga mais dados do que a pessoa que está conversando com ela?
+12. Texto do usuário: nome, bio ou comentário aparecem na página sem tratamento, permitindo rodar código?
+13. Segredos no Git: tem arquivo .env, senha ou chave no repositório, inclusive em commits antigos? Chave que já esteve no Git precisa ser trocada; apagar o arquivo não resolve.
+14. Banco e arquivos abertos: tem tabela sem regra de acesso (no Supabase, sem RLS ou com política que libera tudo, como using (true)), regra aberta no Firebase, pasta de arquivos pública sem querer, consulta montada com texto do usuário, ou upload que aceita qualquer tipo de arquivo? Se for Supabase, me passe esta consulta para eu rodar no SQL Editor:
+select tablename from pg_tables where schemaname = &#x27;public&#x27; and rowsecurity = false;
+
+COMO ME RESPONDER
+Para cada ponto: vulnerável (sim, não ou não dá pra saber pelo código), a evidência (arquivo e linha), o risco em uma frase e como corrigir.
+No fim, me entregue:
+- uma tabela com os 14, do mais grave para o menos grave;
+- a ordem de correção, começando pelo que expõe dados ou dinheiro;
+- a lista do que eu preciso conferir fora do código.
+
+Não corrija nada antes de eu aprovar.</pre></div>
+<p class="note"><strong>Use só em projeto seu ou que você tem autorização para revisar.</strong> O prompt pede leitura do código e não testa nada contra o sistema no ar. Mesmo assim, faça backup antes de aplicar qualquer correção.</p>
+<section class="cta">
+<h2>Prefere que alguém revise isso por você?</h2>
+<p>A Altum revisa e corrige sistemas feitos com IA antes de colocar cliente e dinheiro lá dentro. Responda a algumas perguntas e receba um diagnóstico gratuito.</p>
+<a class="btn" href="/diagnostico" data-origem="blog_reels_14_falhas">Quero meu diagnóstico gratuito</a>
+
+</section>
+<p class="author">Por Talita Bispo, especialista em automação e IA aplicada a empresas.</p>
+</main>
+<script>
+document.querySelectorAll('.box').forEach(bx=>{
+  const b=bx.querySelector('.copy'),t=bx.querySelector('pre');
+  async function c(){
+    try{await navigator.clipboard.writeText(t.textContent)}
+    catch(e){const a=document.createElement('textarea');a.value=t.textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+    const o=b.textContent;b.textContent='Copiado!';setTimeout(()=>b.textContent=o,2000)
+  }
+  b.onclick=c;t.onclick=c;
+});
+// Leva ao formulário a origem resumida e a URL completa desta página
+document.querySelectorAll('a[data-origem]').forEach(a=>{
+  const u=new URL(a.getAttribute('href'),location.href);
+  u.searchParams.set('origem',a.dataset.origem);
+  u.searchParams.set('url_origem',location.href);
+  a.href=u.href;
+});
+</script>
+</body>
+</html>

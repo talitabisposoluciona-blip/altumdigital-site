@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime anos 80 feito só com código: o arquivo pronto e o caminho até o MP4 | Talita Bispo</title>
+<meta name="description" content="Uma cena de anime anos 80 em um único HTML, o passo a passo do roteiro ao MP4 com HyperFrames e o prompt para criar a sua.">
+<link rel="canonical" href="https://altumdigital.com.br/blog/anime-anos-80-codigo">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f8fafb;color:#0f172a;font:16px/1.7 'DM Sans',sans-serif}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.2}
+nav{background:#0f172a;padding:16px 20px}
+nav b{font:800 18px Manrope,sans-serif;color:#e8eaf0}
+nav b span{color:#00e5c3}
+main{max-width:760px;margin:auto;padding:44px 20px 64px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin-bottom:16px}
+.lead{font-size:18px;color:#334155}
+h2{font-size:23px;font-weight:800;margin:38px 0 12px}
+h3{font-size:18px;font-weight:800;margin:26px 0 6px}
+ol.steps,ul.lst{padding-left:22px}
+ol.steps li,ul.lst li{margin:6px 0}
+.box{background:#0f172a;border-radius:16px;overflow:hidden;margin-top:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#cbd5e1;font-size:14px}
+button{font:700 15px Manrope,sans-serif;border:0;border-radius:8px;cursor:pointer;padding:12px 20px;min-height:44px}
+.copy{background:#00e5c3;color:#06201c}
+pre{white-space:pre-wrap;word-break:break-word;color:#e2e8f0;font:14px/1.65 'DM Sans',sans-serif;padding:4px 18px 20px;max-height:420px;overflow:auto;cursor:pointer}
+.note{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-top:14px;font-size:15px}
+.flow{display:grid;gap:10px;margin-top:12px;counter-reset:f}
+.flow div{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #00e5c3;border-radius:10px;padding:12px 16px;font-size:15px}
+.flow div b{font-family:Manrope,sans-serif}
+.cena{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;margin:14px auto 0;background:#05040c}
+.cta{background:#0f172a;color:#fff;border-radius:16px;padding:32px;margin-top:48px;text-align:center}
+.cta h2{margin:0 0 10px;color:#fff}
+.cta p{color:#cbd5e1;font-size:15px;margin-bottom:20px}
+.btn{display:inline-block;background:#00e5c3;color:#06201c;font:800 16px Manrope,sans-serif;text-decoration:none;padding:14px 26px;border-radius:8px}
+.btn2{display:inline-block;margin-top:10px;color:#06201c;background:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;padding:12px 22px;border-radius:8px}
+.author{font-size:14px;color:#64748b;margin-top:30px}
+</style>
+</head>
+<body>
+<nav><b>Altum<span>Digital</span></b></nav>
+<main>
+<h1>Anime anos 80 feito só com código</h1>
+<p class="lead">Nenhum quadro foi gerado por IA de vídeo. Cada quadro é desenhado por código, num arquivo só, que abre no navegador. Abaixo: a cena pronta, o caminho até o MP4 e o prompt para criar a sua.</p>
+<h2>A cena pronta</h2>
+<iframe class="cena" src="anime-anos-80.html" title="Cena de anime anos 80 feita em código" loading="lazy"></iframe>
+<p class="note"><a href="anime-anos-80.html" download>Baixe o arquivo</a> e abra com dois cliques. No topo do código tem um bloco <strong>CONFIG</strong>: mude a quantidade de neve, o vento, as cores ou a palavra que a torre pisca em código Morse. Mude um número e só aquilo muda.</p>
+<h2>Do roteiro ao MP4</h2>
+<div class="flow">
+<div><b>1. Roteiro</b><br>O que acontece em cada segundo: cena, movimento, texto.</div>
+<div><b>2. Código</b><br>O Claude Code escreve a cena em HTML e canvas, a partir do roteiro.</div>
+<div><b>3. Prévia</b><br>Você abre no navegador, pede ajustes e aprova.</div>
+<div><b>4. Render</b><br>O HyperFrames, gratuito e de código aberto, transforma o HTML em MP4 no seu computador.</div>
+<div><b>5. Voz e trilha</b><br>Narração e música por cima, no editor que você já usa.</div>
+</div>
+<h2>Quanto custa</h2>
+<ul class="lst">
+<li><strong>Render:</strong> grátis, no seu computador. Pode renderizar quantas vezes quiser.</li>
+<li><strong>Escrever o código:</strong> pede o Claude Code, que é pago (vem a partir do plano Pro).</li>
+<li><strong>IA de vídeo, para comparar:</strong> cobra por geração, e cada tentativa sai diferente da anterior.</li>
+</ul>
+<h2>O prompt para criar a sua cena</h2>
+<div class="box"><div class="bar"><span>Toque para copiar</span><button class="copy">Copiar prompt</button></div><pre>Quero criar uma cena animada em estilo anime dos anos 80, feita só com código, para virar vídeo vertical (1080 x 1920).
+
+1. Crie um único arquivo HTML com um &lt;canvas&gt; que desenha a cena quadro a quadro: [descreva a cena: lugar, hora do dia, clima, o que se move].
+2. Estilo: cores de anime dos anos 80, céu em degradê, retícula de impressão, linhas de fita VHS e um leve tremido.
+3. No topo do arquivo, deixe um bloco CONFIG com os números que mudam a cena (quantidade de partículas, cores, velocidade, texto). Mudar um número não pode quebrar o resto.
+4. Use um sorteio com semente fixa, nunca Math.random(): a mesma semente precisa gerar sempre o mesmo vídeo.
+5. Abra a cena no navegador para eu aprovar.
+6. Depois que eu aprovar, instale o HyperFrames (ferramenta gratuita e de código aberto da HeyGen) e renderize um MP4 de [duração] segundos, 30 quadros por segundo, no meu computador. Me explique cada comando antes de rodar.</pre></div>
+<section class="cta">
+<h2>Quer isso na sua empresa sem mexer em código?</h2>
+<p>Vinheta, abertura de vídeo, animação de produto: a Altum monta uma vez e você reaproveita sempre. Responda a algumas perguntas e receba um diagnóstico gratuito.</p>
+<a class="btn" href="/diagnostico" data-origem="blog_reels_anime">Quero meu diagnóstico gratuito</a>
+
+</section>
+<p class="author">Por Talita Bispo, especialista em automação e IA aplicada a empresas.</p>
+</main>
+<script>
+document.querySelectorAll('.box').forEach(bx=>{
+  const b=bx.querySelector('.copy'),t=bx.querySelector('pre');
+  async function c(){
+    try{await navigator.clipboard.writeText(t.textContent)}
+    catch(e){const a=document.createElement('textarea');a.value=t.textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+    const o=b.textContent;b.textContent='Copiado!';setTimeout(()=>b.textContent=o,2000)
+  }
+  b.onclick=c;t.onclick=c;
+});
+// Leva ao formulário a origem resumida e a URL completa desta página
+document.querySelectorAll('a[data-origem]').forEach(a=>{
+  const u=new URL(a.getAttribute('href'),location.href);
+  u.searchParams.set('origem',a.dataset.origem);
+  u.searchParams.set('url_origem',location.href);
+  a.href=u.href;
+});
+</script>
+</body>
+</html>
