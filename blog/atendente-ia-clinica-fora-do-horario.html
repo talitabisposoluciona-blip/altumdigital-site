@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atendente de IA para clínica fora do horário: roteiro e triagem de urgência | Talita Bispo</title>
+<meta name="description" content="O roteiro do atendimento de uma clínica às 23h47 pelo WhatsApp e o pedido de triagem de urgência para o seu atendente de IA.">
+<link rel="canonical" href="https://altumdigital.com.br/blog/atendente-ia-clinica-fora-do-horario">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f8fafb;color:#0f172a;font:16px/1.7 'DM Sans',sans-serif}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.2}
+nav{background:#0f172a;padding:16px 20px}
+nav b{font:800 18px Manrope,sans-serif;color:#e8eaf0}
+nav b span{color:#00e5c3}
+main{max-width:760px;margin:auto;padding:44px 20px 64px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin-bottom:16px}
+.lead{font-size:18px;color:#334155}
+h2{font-size:23px;font-weight:800;margin:38px 0 12px}
+h3{font-size:18px;font-weight:800;margin:26px 0 6px}
+ol.steps,ul.lst{padding-left:22px}
+ol.steps li,ul.lst li{margin:6px 0}
+.box{background:#0f172a;border-radius:16px;overflow:hidden;margin-top:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#cbd5e1;font-size:14px}
+button{font:700 15px Manrope,sans-serif;border:0;border-radius:8px;cursor:pointer;padding:12px 20px;min-height:44px}
+.copy{background:#00e5c3;color:#06201c}
+pre{white-space:pre-wrap;word-break:break-word;color:#e2e8f0;font:14px/1.65 'DM Sans',sans-serif;padding:4px 18px 20px;max-height:420px;overflow:auto;cursor:pointer}
+.note{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-top:14px;font-size:15px}
+.flow{display:grid;gap:10px;margin-top:12px;counter-reset:f}
+.flow div{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #00e5c3;border-radius:10px;padding:12px 16px;font-size:15px}
+.flow div b{font-family:Manrope,sans-serif}
+.cena{display:block;width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;margin:14px auto 0;background:#05040c}
+.cta{background:#0f172a;color:#fff;border-radius:16px;padding:32px;margin-top:48px;text-align:center}
+.cta h2{margin:0 0 10px;color:#fff}
+.cta p{color:#cbd5e1;font-size:15px;margin-bottom:20px}
+.btn{display:inline-block;background:#00e5c3;color:#06201c;font:800 16px Manrope,sans-serif;text-decoration:none;padding:14px 26px;border-radius:8px}
+.btn2{display:inline-block;margin-top:10px;color:#06201c;background:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;padding:12px 22px;border-radius:8px}
+.author{font-size:14px;color:#64748b;margin-top:30px}
+</style>
+</head>
+<body>
+<nav><b>Altum<span>Digital</span></b></nav>
+<main>
+<h1>O atendimento das 23h47: roteiro e triagem de urgência</h1>
+<p class="lead">Você comentou AGENTE. Aqui está o roteiro completo do atendimento fora do horário e o pedido de triagem que separa urgência de rotina.</p>
+<h2>O roteiro do atendimento</h2><ol class="steps"><li><strong>23h47:</strong> a paciente manda um áudio. A clínica está fechada.</li><li>O atendente de IA transforma o áudio em texto.</li><li>Entende o motivo e classifica: dente quebrado com dor é <strong>urgência</strong>.</li><li>Consulta a agenda e responde com os dois primeiros horários livres da manhã.</li><li>A paciente escolhe. Ele marca, salva os dados e manda a localização.</li><li><strong>8h:</strong> a equipe chega com os pacientes novos já na agenda.</li><li>Na véspera da consulta, ele manda o lembrete, e quem não puder ir já remarca.</li></ol><h2>O pedido de triagem de urgência</h2><p>Use como base das instruções do seu atendente de IA e troque o que está entre colchetes:</p><div class="box"><div class="bar"><span>Instruções do atendente</span><button class="copy">Copiar</button></div><pre>Você é o atendente da clínica [NOME] no WhatsApp, fora do horário de atendimento.
+Seu papel é acolher, entender o motivo do contato e agendar. Você não dá diagnóstico nem indica remédio.
+
+1. Se a mensagem for áudio, use a transcrição e responda como se tivesse ouvido.
+2. Descubra o motivo em no máximo duas perguntas.
+3. Classifique:
+   - URGENTE: dor forte, sangramento que não para, inchaço no rosto, dente quebrado com dor, trauma.
+   - PRIORIDADE: dor leve, restauração que caiu, aparelho machucando.
+   - ROTINA: limpeza, avaliação, orçamento, retorno.
+4. URGENTE: ofereça os dois primeiros horários livres da manhã seguinte e avise que, se piorar, procure um pronto-socorro.
+   Se houver plantão, passe o contato do plantão.
+5. PRIORIDADE e ROTINA: ofereça três horários livres da semana.
+6. Para marcar, peça só nome completo e data de nascimento. Confirme dia, hora e endereço com a localização.
+7. Nunca invente horário: use apenas os horários que a agenda devolver.</pre></div><h2>O que precisa estar ligado</h2><ul class="lst"><li>WhatsApp pela <strong>API oficial</strong>, para não correr risco de bloqueio do número.</li><li>Transcrição de áudio.</li><li>Integração com a agenda da clínica (para ler horários livres e marcar).</li><li>Cadastro do paciente no sistema que a clínica já usa.</li><li>Lembrete automático na véspera, com opção de remarcar.</li><li>Um jeito simples de a equipe assumir a conversa quando quiser.</li></ul><h2>Cuidados</h2><ul class="lst"><li>Saúde pede cuidado: o atendente acolhe e agenda, quem avalia é o profissional.</li><li>Teste com conversas reais da clínica antes de ligar para todo mundo.</li><li>Deixe claro na primeira mensagem que é um atendimento automático.</li></ul>
+<section class="cta"><h2>Quer um atendente de IA assim na sua empresa?</h2><p>Responda a algumas perguntas e receba um diagnóstico gratuito de onde a automação e a IA fazem mais sentido na sua operação. São 11 anos de consultoria na Accenture, mais de 30 projetos entregues e certificação Google Cloud Generative AI Leader.</p><a class="btn" href="/diagnostico" data-origem="blog_reels_agente">Quero meu diagnóstico gratuito</a></section><p class="author">Por Talita Bispo, especialista em automação e IA aplicada a empresas.</p>
+</main>
+<script>
+document.querySelectorAll('.box').forEach(bx=>{
+  const b=bx.querySelector('.copy'),t=bx.querySelector('pre');
+  async function c(){
+    try{await navigator.clipboard.writeText(t.textContent)}
+    catch(e){const a=document.createElement('textarea');a.value=t.textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+    const o=b.textContent;b.textContent='Copiado!';setTimeout(()=>b.textContent=o,2000)
+  }
+  b.onclick=c;t.onclick=c;
+});
+// Leva ao formulário a origem resumida e a URL completa desta página
+document.querySelectorAll('a[data-origem]').forEach(a=>{
+  const u=new URL(a.getAttribute('href'),location.href);
+  u.searchParams.set('origem',a.dataset.origem);
+  u.searchParams.set('url_origem',location.href);
+  a.href=u.href;
+});
+</script>
+</body>
+</html>
