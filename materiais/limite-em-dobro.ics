@@ -1,0 +1,146 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Talita Bispo//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:limite-em-dobro-0@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261225T090000
+DTEND:20261225T093000
+SUMMARY:Claude em dobro\, dia 1: Mapa do projeto parado
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 1: Mapa do projeto parado
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-1@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261226T090000
+DTEND:20261226T093000
+SUMMARY:Claude em dobro\, dia 2: Fechar o que ficou pela metade
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 2: Fechar o que ficou pela metade
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-2@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261227T090000
+DTEND:20261227T093000
+SUMMARY:Claude em dobro\, dia 3: Revisar o atendente com conversas reais
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 3: Revisar o atendente com conversas rea
+ is
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-3@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261228T090000
+DTEND:20261228T093000
+SUMMARY:Claude em dobro\, dia 4: Montar a base de respostas
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 4: Montar a base de respostas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-4@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261229T090000
+DTEND:20261229T093000
+SUMMARY:Claude em dobro\, dia 5: Caçar falhas de segurança
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 5: Caçar falhas de segurança
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-5@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261230T090000
+DTEND:20261230T093000
+SUMMARY:Claude em dobro\, dia 6: Corrigir e testar
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 6: Corrigir e testar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-6@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20261231T090000
+DTEND:20261231T093000
+SUMMARY:Claude em dobro\, dia 7: Documentar e fazer o manual da equipe
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 7: Documentar e fazer o manual da equipe
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-7@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20270101T090000
+DTEND:20270101T093000
+SUMMARY:Claude em dobro\, dia 8: Retrospectiva de 2026
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 8: Retrospectiva de 2026
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-8@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20270102T090000
+DTEND:20270102T093000
+SUMMARY:Claude em dobro\, dia 9: Painel de metas de 2027
+DESCRIPTION:O pedido pronto do dia está em https://altumdigital.com.br/b
+ log/limite-dobrado-claude-fim-de-ano
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Claude em dobro, dia 9: Painel de metas de 2027
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limite-em-dobro-9@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20270103T180000
+DTEND:20270103T183000
+SUMMARY:O limite em dobro do Claude acaba hoje às 21h
+DESCRIPTION:Horário de Brasília. Termine o que for pesado antes disso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:O limite em dobro do Claude acaba hoje às 21h
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

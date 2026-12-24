@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de metas 2027 com alerta semanal | Talita Bispo</title>
+<meta name="description" content="Painel de metas 2027 pronto para usar: meta por mês, clientes por semana, registro de segunda-feira e alertas de ritmo.">
+<link rel="canonical" href="https://altumdigital.com.br/ferramentas/painel-metas-2027">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#f8fafb;color:#0f172a;font:16px/1.6 'DM Sans',sans-serif}
+nav{background:#0f172a;padding:16px 20px;color:#e8eaf0;font:800 18px Manrope,sans-serif}nav span{color:#00e5c3}
+main{max-width:980px;margin:auto;padding:28px 16px 64px}h1,h2{font-family:Manrope,sans-serif;line-height:1.2}h1{font-size:clamp(26px,5vw,38px);margin-bottom:8px}h2{font-size:21px;margin-bottom:12px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-top:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:14px;color:#334155}input,select{width:100%;font:16px 'DM Sans',sans-serif;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;margin-top:4px;min-height:44px}
+button,.b{font:700 15px Manrope,sans-serif;border:0;border-radius:8px;cursor:pointer;padding:12px 18px;min-height:44px;background:#00e5c3;color:#06201c;text-decoration:none;display:inline-block}
+.s{background:#e2e8f0;color:#0f172a}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.k{border-radius:12px;padding:14px;background:#f1f5f9}.k b{display:block;font:800 24px Manrope,sans-serif}.k small{color:#475569}
+.al{border-left:6px solid #94a3b8;background:#f8fafc;border-radius:8px;padding:12px 14px;margin-top:10px}.al.r{border-color:#dc2626;background:#fef2f2}.al.y{border-color:#d97706;background:#fffbeb}.al.v{border-color:#059669;background:#ecfdf5}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
+.bar{height:10px;background:#e2e8f0;border-radius:9px;min-width:90px;overflow:hidden}.bar i{display:block;height:100%;background:#00b89c}
+.n{font-size:14px;color:#475569;margin-top:10px}td button{padding:6px 10px;min-height:36px}
+</style></head><body><nav>Altum<span>Digital</span></nav><main>
+<h1>Painel de metas 2027</h1><p>Preencha uma vez, registre os números toda segunda e o painel avisa se você está no ritmo.</p>
+<p class="n">Os dados ficam só neste aparelho e neste navegador. Abriu pelo Instagram? Toque nos três pontinhos e escolha abrir no navegador, senão você pode perder o que preencheu.</p>
+<section class="card"><h2>1. A sua meta</h2><div class="g">
+<label>Meta de faturamento em 2027 (R$)<input id="meta" type="number" min="0" inputmode="decimal"></label>
+<label>Faturamento de 2026 (R$)<input id="f26" type="number" min="0" inputmode="decimal"></label>
+<label>Ticket médio (R$)<input id="tk" type="number" min="0" inputmode="decimal"></label>
+<label>Parte da receita que vem de quem já é cliente (%)<input id="rec" type="number" min="0" max="100" inputmode="decimal"></label>
+<label>De cada 100 orçamentos, quantos fecham?<input id="cv" type="number" min="0" max="100" inputmode="decimal"></label>
+<label>Tempo máximo até a primeira resposta (minutos)<input id="tr" type="number" min="0" inputmode="decimal"></label></div>
+<p style="margin-top:16px"><b>Como é cada mês no seu negócio?</b></p><div class="g" id="saz" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div></section>
+<section class="card"><h2>2. Alertas do mês</h2><label style="max-width:260px">Mês<select id="mes"></select></label><div id="kp" class="g" style="margin-top:14px"></div><div id="al"></div></section>
+<section class="card"><h2>3. Registro de segunda-feira</h2><p class="n" style="margin:0 0 12px">Lance o resultado da semana que terminou. A data define em que mês ele entra.</p><div class="g">
+<label>Último dia da semana<input id="wd" type="date"></label><label>Faturado na semana (R$)<input id="wf" type="number" min="0" inputmode="decimal"></label>
+<label>Clientes novos<input id="wc" type="number" min="0" inputmode="numeric"></label><label>Orçamentos enviados<input id="wo" type="number" min="0" inputmode="numeric"></label>
+<label>Primeira resposta, em média (min)<input id="wr" type="number" min="0" inputmode="decimal"></label></div>
+<div class="row"><button id="add">Salvar a semana</button><button class="s" id="ia">Copiar a semana para a IA analisar</button><a class="b s" href="/materiais/metas-2027-alertas.ics" download>Pôr o alerta de segunda na agenda</a></div><div class="t" id="hist" style="margin-top:14px"></div></section>
+<section class="card"><h2>4. O ano inteiro</h2><div class="t" id="ano"></div><div class="row"><button class="s" id="exp">Baixar cópia dos dados</button><button class="s" id="imp">Restaurar cópia</button><input id="arq" type="file" accept=".json,application/json" hidden></div></section>
+<p class="n">Clientes novos = (meta do mês menos a parte de quem já compra) ÷ ticket médio, contando uma compra por cliente novo. É uma conta de planejamento, não uma garantia.</p>
+</main><script>
+const M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],CH='altum_metas_2027',$=i=>document.getElementById(i),F=['meta','f26','tk','rec','cv','tr'];
+let d={saz:Array(12).fill(1),sem:[]};try{d=Object.assign(d,JSON.parse(localStorage.getItem(CH)||'{}'))}catch(e){}
+const R=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}),N=v=>Number(v)||0,dias=m=>new Date(2027,m+1,0).getDate();
+const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(d))}catch(e){}};
+const br=s=>s.split('-').reverse().join('/');
+function calc(m){const soma=d.saz.reduce((a,b)=>a+N(b),0)||12,meta=N(d.meta)*N(d.saz[m])/soma,tk=N(d.tk),cli=tk?Math.ceil(meta*(1-Math.min(100,N(d.rec))/100)/tk):0,orc=N(d.cv)?Math.ceil(cli/(N(d.cv)/100)):0;
+ const s=d.sem.filter(x=>x.d.slice(0,7)==='2027-'+String(m+1).padStart(2,'0')),so=k=>s.reduce((a,x)=>a+N(x[k]),0),cr=s.filter(x=>x.r!=='');
+ const u=s.reduce((a,x)=>Math.max(a,N(x.d.slice(8))),0);
+ return{meta,cli,orc,s,f:so('f'),c:so('c'),o:so('o'),r:cr.length?cr.reduce((a,x)=>a+N(x.r),0)/cr.length:null,p:u/dias(m),u}}
+function nivel(real,alvo,p){if(!alvo||!p)return'';const x=real/(alvo*p);return x>=.95?'v':x>=.8?'y':'r'}
+function alertas(m){const c=calc(m),L=[];if(!N(d.meta))return{c,L:[['','Preencha a meta do ano para o painel começar a calcular.']]};
+ if(!c.s.length){L.push(['','Nenhuma semana registrada em '+M[m]+'. A meta do mês é '+R(c.meta)+'.'])}else{
+ const falta=Math.max(0,c.meta-c.f),sr=Math.max(0,(dias(m)-c.u)/7),n=nivel(c.f,c.meta,c.p);
+ if(!falta)L.push(['v','Meta de '+M[m]+' batida: '+R(c.f)+'.']);else if(sr<.5)L.push(['r','O mês fechou com '+R(c.f)+', faltaram '+R(falta)+'. Decida se redistribui essa diferença nos próximos meses.']);
+ else L.push([n,(n==='v'?'Faturamento no ritmo. ':n==='y'?'Atenção: faturamento um pouco abaixo do ritmo. ':'Alerta: faturamento fora do ritmo. ')+'Faltam '+R(falta)+', cerca de '+R(falta/sr)+' por semana até o fim do mês.']);
+ if(c.cli){const q=nivel(c.c,c.cli,c.p);L.push([q,(q==='v'?'Clientes novos no ritmo: ':'Clientes novos abaixo do ritmo: ')+c.c+' de '+c.cli+' no mês.'])}
+ if(c.orc){const q=nivel(c.o,c.orc,c.p);L.push([q,(q==='v'?'Orçamentos no ritmo: ':'Poucos orçamentos saindo: ')+c.o+' de '+c.orc+' no mês. Esse é o primeiro número a cair antes do faturamento.'])}
+ if(c.o>=5&&N(d.cv)){const cv=c.c/c.o*100,q=cv>=N(d.cv)*.95?'v':cv>=N(d.cv)*.8?'y':'r';L.push([q,'De cada 100 orçamentos, '+Math.round(cv)+' fecharam. O planejado era '+N(d.cv)+'.'])}
+ if(c.r!==null&&N(d.tr))L.push([c.r<=N(d.tr)?'v':c.r<=N(d.tr)*1.5?'y':'r','Primeira resposta em '+Math.round(c.r)+' min. O limite que você definiu é '+N(d.tr)+' min.'])}
+ const h=new Date();if(h.getFullYear()===2027&&d.sem.length){const ul=d.sem.map(x=>x.d).sort().pop(),at=Math.floor((h-new Date(ul+'T12:00'))/864e5);if(at>8)L.unshift(['r','Faz '+at+' dias que você não registra uma semana. Sem registro, o alerta não funciona.'])}
+ return{c,L}}
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+function pinta(){const m=+$('mes').value,{c,L}=alertas(m);$('kp').innerHTML='';[[R(c.meta),'meta do mês'],[R(c.f),'faturado até agora'],[Math.ceil(c.cli/(dias(m)/7))||0,'clientes novos por semana'],[Math.ceil(c.orc/(dias(m)/7))||0,'orçamentos por semana']].forEach(([a,b])=>{const k=el('div','');k.className='k';k.append(el('b',a),el('small',b));$('kp').append(k)});
+ $('al').innerHTML='';if(N(d.meta)&&N(d.f26)){const g=(N(d.meta)/N(d.f26)-1)*100;L.push([g>50?'y':'',`A meta pede ${g>=0?'crescer':'aceitar uma queda de'} ${Math.abs(Math.round(g))}% sobre 2026.`+(g>50?' É um salto grande: confira se a equipe dá conta.':'')])}
+ L.forEach(([n,t])=>{const a=el('div',t);a.className='al '+n;$('al').append(a)});
+ const tb=(cab,lin)=>{const t=document.createElement('table'),h=t.insertRow();cab.forEach(x=>h.append(el('th',x)));lin.forEach(l=>{const r=t.insertRow();l.forEach(x=>{const y=r.insertCell();x instanceof Node?y.append(x):y.textContent=x})});return t};
+ $('hist').replaceChildren(d.sem.length?tb(['Semana até','Faturado','Clientes','Orçamentos','Resposta',''],[...d.sem].sort((a,b)=>b.d.localeCompare(a.d)).map(x=>{const b=el('button','Apagar');b.className='s';b.onclick=()=>{if(confirm('Apagar a semana de '+br(x.d)+'?')){d.sem=d.sem.filter(y=>y!==x);salva();pinta()}};return[br(x.d),R(N(x.f)),x.c||0,x.o||0,x.r===''?'-':x.r+' min',b]})):'');
+ $('ano').replaceChildren(tb(['Mês','Meta','Clientes novos','Faturado','Progresso'],M.map((n,i)=>{const k=calc(i),p=k.meta?Math.min(100,k.f/k.meta*100):0,b=el('div','');b.className='bar';const z=document.createElement('i');z.style.width=p+'%';b.append(z);return[n,R(k.meta),k.cli,R(k.f),b]})))}
+function carrega(){F.forEach(k=>$(k).value=d[k]??'');document.querySelectorAll('#saz select').forEach((s,i)=>s.value=d.saz[i])}
+M.forEach((n,i)=>{const l=el('label',n),s=document.createElement('select');[['0.7','Fraco'],['1','Normal'],['1.3','Forte']].forEach(([v,t])=>s.add(new Option(t,v)));s.onchange=()=>{d.saz[i]=+s.value;salva();pinta()};l.append(s);$('saz').append(l);$('mes').add(new Option(n,i))});
+const hj=new Date();$('mes').value=hj.getFullYear()===2027?hj.getMonth():0;$('mes').onchange=pinta;F.forEach(k=>$(k).oninput=()=>{d[k]=$(k).value;salva();pinta()});
+$('wd').min='2027-01-01';$('wd').max='2027-12-31';
+$('add').onclick=()=>{const v=$('wd').value;if(!/^2027-/.test(v))return alert('Escolha uma data de 2027.');if($('wf').value==='')return alert('Preencha quanto faturou na semana (pode ser 0).');d.sem=d.sem.filter(x=>x.d!==v);d.sem.push({d:v,f:$('wf').value,c:$('wc').value,o:$('wo').value,r:$('wr').value});salva();$('mes').value=+v.slice(5,7)-1;['wf','wc','wo','wr'].forEach(k=>$(k).value='');pinta()};
+$('ia').onclick=async()=>{const m=+$('mes').value,{c,L}=alertas(m),u=[...d.sem].sort((a,b)=>a.d.localeCompare(b.d)).slice(-4);const t=`Você é o meu analista de metas. Estes são os números da minha empresa em ${M[m]} de 2027:\n- Meta do mês: ${R(c.meta)} | Faturado: ${R(c.f)}\n- Clientes novos: ${c.c} de ${c.cli} | Orçamentos: ${c.o} de ${c.orc}\n- Ticket médio: ${R(N(d.tk))}\n\nAlertas do painel:\n${L.map(x=>'- '+x[1]).join('\n')}\n\nÚltimas semanas:\n${u.map(x=>`- até ${br(x.d)}: ${R(N(x.f))}, ${x.c||0} clientes, ${x.o||0} orçamentos, resposta em ${x.r===''?'?':x.r} min`).join('\n')||'- nenhuma ainda'}\n\nFaça nesta ordem:\n1. Diga em uma frase qual número está puxando o resultado para baixo.\n2. Faça até 3 perguntas para descobrir o motivo. Espere eu responder.\n3. Proponha UMA ação para esta semana, com quem faz, até quando e que número deve mudar.\n4. Escreva a mensagem para eu mandar à equipe, com no máximo 5 linhas.\nNão invente dado. O que for suposição, avise.`;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('ia').textContent='Copiado! Cole na sua IA';setTimeout(()=>$('ia').textContent='Copiar a semana para a IA analisar',2500)};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='metas-2027.json';a.click()};
+$('imp').onclick=()=>$('arq').click();$('arq').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.sem)||!Array.isArray(x.saz)||x.saz.length!==12||!x.sem.every(s=>/^2027-\d\d-\d\d$/.test(s.d)))throw 0;if(confirm('Trocar os dados atuais pelos da cópia?')){d=x;salva();carrega();pinta()}}catch(_){alert('Esse arquivo não é uma cópia deste painel.')}};
+carrega();pinta();
+</script></body></html>

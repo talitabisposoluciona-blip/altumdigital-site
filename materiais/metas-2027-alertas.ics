@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Talita Bispo//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:metas-2027-alertas-0@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20270104T090000
+DTEND:20270104T091500
+SUMMARY:Metas: registrar a semana
+DESCRIPTION:1. Abra o painel: https://altumdigital.com.br/ferramentas/pai
+ nel-metas-2027\n2. Lance os números da semana.\n3. Leia os alertas e esc
+ olha uma ação.
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20271227T235959
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Metas: registrar a semana
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:metas-2027-alertas-1@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20270201T093000
+DTEND:20270201T101500
+SUMMARY:Metas: fechar o mês anterior
+DESCRIPTION:Compare meta e resultado do mês\, redistribua a diferença e
+  revise a tarefa que vai automatizar.
+RRULE:FREQ=MONTHLY;BYDAY=1MO;UNTIL=20271206T235959
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Metas: fechar o mês anterior
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

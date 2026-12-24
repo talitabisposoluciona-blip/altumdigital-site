@@ -86,7 +86,18 @@ No fim, me entregue:
 
 Não corrija nada antes de eu aprovar.</pre></div>
 <p class="note"><strong>Use só em projeto seu ou que você tem autorização para revisar.</strong> O prompt pede leitura do código e não testa nada contra o sistema no ar. Mesmo assim, faça backup antes de aplicar qualquer correção.</p>
-<section class="cta">
+<!--kit--><h2>Depois do relatório: corrigir na ordem certa</h2><div class="box"><div class="bar"><span>Cole na mesma IA, depois de ler o relatório</span><button class="copy">Copiar correção</button></div><pre>Vamos corrigir as falhas que eu aprovar: [números].
+Antes, confirme que existe backup e trabalhe numa cópia ou ramo separado, nunca direto no sistema que está no ar.
+Uma falha por vez, começando por dado de cliente e dinheiro:
+1. Explique em 2 linhas como alguém abusaria dela.
+2. Escreva um teste que falha hoje.
+3. Corrija no servidor ou no banco. Esconder na tela não conta.
+4. Rode o teste e os outros testes do projeto.
+5. Mostre os arquivos alterados e como voltar atrás. Espere o meu ok para seguir.
+Chave que vazou eu troco no painel do serviço: me diga qual e onde. Não me peça a chave.</pre></div><h2>A segunda vistoria</h2><div class="box"><div class="bar"><span>Numa conversa nova, sem o histórico</span><button class="copy">Copiar vistoria</button></div><pre>Outra IA corrigiu falhas neste projeto. Não confie no que ela disse. Só leia, não altere nada.
+Para cada item, prove pelo código se foi resolvido: [cole a tabela do relatório].
+Procure o mesmo erro em outras rotas e telas. Veja se a correção abriu outro problema ou travou usuário legítimo.
+Responda por item: resolvido, resolvido em parte ou aberto, com arquivo e linha. No fim, diga o que ainda me impediria de colocar cliente e pagamento aqui.</pre></div><section class="cta">
 <h2>Prefere que alguém revise isso por você?</h2>
 <p>A Altum revisa e corrige sistemas feitos com IA antes de colocar cliente e dinheiro lá dentro. Responda a algumas perguntas e receba um diagnóstico gratuito.</p>
 <a class="btn" href="/diagnostico" data-origem="blog_reels_14_falhas">Quero meu diagnóstico gratuito</a>

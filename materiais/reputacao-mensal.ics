@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Talita Bispo//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reputacao-mensal-0@altumdigital.com.br
+DTSTAMP:20261224T200000Z
+DTSTART:20270105T100000
+DTEND:20270105T103000
+SUMMARY:O que a IA fala da minha empresa?
+DESCRIPTION:Repita os pedidos e anote na tabela: https://altumdigital.com
+ .br/blog/o-que-a-ia-fala-da-sua-empresa
+RRULE:FREQ=MONTHLY;BYDAY=1TU;COUNT=12
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:O que a IA fala da minha empresa?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
